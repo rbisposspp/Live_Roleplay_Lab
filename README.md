@@ -1,73 +1,42 @@
 # Live Roleplay Lab
 
-Live Roleplay Lab is a lightweight browser app for running English role-play sessions with student and teacher views. It uses scenario objects from `data.js` and renders an interactive session flow with preparation time, branching prompts, twists, pronunciation support, and debrief guidance.
+## What it is
+Live Roleplay Lab is an interactive ESL speaking tool for browser-based roleplay activities. It loads structured scenarios from `data.js` and supports a teacher view and a student view for guided live practice.
 
-## What It Does
+## Who it is for
+This project is designed for ESL teachers running live speaking lessons, especially 1-on-1 online classes and workplace communication practice. It is useful when the lesson needs clear prompts, controlled escalation, and structured debriefing.
 
-- Runs ESL role-play scenarios directly in the browser with no build step.
-- Supports `student` and `teacher` modes through URL parameters.
-- Loads scenario content from `data.js`.
-- Includes preparation timers, branch prompts, twist prompts, pronunciation cards, and debrief questions.
-- Persists session state and preferences with `localStorage`.
+## Main features
+- Teacher and student modes with different lesson views
+- Scenario-driven roleplay loaded from `data.js`
+- Preparation timer and session controls
+- Branch prompts, twists, and target phrase support
+- Pronunciation and debrief sections for follow-up practice
+- Local browser storage for session state and preferences
 
-## Project Structure
+## Teaching value
+The tool helps teachers run speaking tasks with more structure and less improvisation pressure. It supports negotiation, service, workplace, and everyday communication practice while keeping the learner focused on clear outcomes and useful target language.
 
-```text
-.
-|-- index.html
-|-- style.css
-|-- script.js
-|-- data.js
-|-- package.json
-```
-
-## How To Run
-
-1. Open `index.html` in a browser.
-2. Use the default student mode, or open the teacher view with:
-
-```text
-index.html?mode=teacher
-```
-
-3. To load a specific scenario directly, add the `scenario` query parameter:
-
-```text
-index.html?scenario=changing-doctor-appointment
-index.html?mode=teacher&scenario=changing-doctor-appointment
-```
-
-## Scenario Format
-
-Each scenario in `data.js` follows a structured object format with:
-
-- basic metadata such as `id`, `title`, `level`, `theme`, and `situationLabel`
-- `studentBrief` and `teacherBrief`
-- `targetPhrases`
-- `branches`
-- `twists`
-- `pronunciationCards`
-- `chatPrompts`
-- `debrief`
-- `media`
-
-This makes it easy to add new role-play situations without changing the main app logic.
-
-## Current Tech
-
+## Tech stack
 - HTML
 - CSS
 - Vanilla JavaScript
-- Local browser storage
+- localStorage
 
-## Validation
+## How to run
+Open `index.html` directly in a browser, or run a local server:
 
-- Open the app in the browser and confirm the scenario list loads.
-- Switch between default mode and `?mode=teacher`.
-- Start, pause, and reset the preparation timer.
-- Select a scenario and confirm the UI updates correctly.
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+To open teacher mode:
+
+```text
+http://localhost:8000/index.html?mode=teacher
+```
 
 ## Notes
-
-- The app is static and does not require a bundler.
-- `playwright` is listed in `package.json`, which may be used for browser-based validation or future automation.
+The app is static and does not require a build step. `package.json` is present for supporting tooling, but the core app runs entirely in the browser.
